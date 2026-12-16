@@ -7,14 +7,22 @@ import { useActiveCondominio } from '@/hooks/use-active-condominio'
 import { useAuthStore } from '@/store/auth-store'
 import { apiClient } from '@/lib/api-client'
 
-const navItems = [
+const conserjeNavItems = [
+  { to: '/conserje/encomiendas', label: 'Encomiendas' },
   { to: '/conserje/visitas', label: 'Visitas' },
-  { to: '/conserje/estacionamientos', label: 'Estacionamientos' },
   { to: '/conserje/novedades', label: 'Novedades' },
+  { to: '/conserje/tareas', label: 'Tareas' },
+  { to: '/conserje/estacionamientos', label: 'Estacionamientos' },
   { to: '/conserje/reservas', label: 'Reservas' },
   { to: '/conserje/turnos', label: 'Turnos' },
   { to: '/conserje/asistencias', label: 'Asistencias' },
   { to: '/conserje/ausencias', label: 'Ausencias' },
+]
+
+const personalNavItems = [
+  { to: '/personal/tareas', label: 'Mis Tareas' },
+  { to: '/personal/asistencias', label: 'Asistencias' },
+  { to: '/personal/ausencias', label: 'Ausencias' },
 ]
 
 export function ConserjeLayout() {
@@ -22,6 +30,7 @@ export function ConserjeLayout() {
   const navigate = useNavigate()
   const { usuario, logout } = useAuthStore()
   const [bannerDismissed, setBannerDismissed] = useState(false)
+  const navItems = usuario?.rol === 'personal_aseo' ? personalNavItems : conserjeNavItems
 
   const handleLogout = async () => {
     try {

@@ -18,6 +18,8 @@ import { AsistenciasList } from '@/features/asistencias/components/asistencias-l
 import { ResidenteHome } from '@/features/residentes/components/residente-home'
 import { GastosList } from '@/features/gastos-comunes/components/gastos-list'
 import { AusenciasList } from '@/features/ausencias/components/ausencias-list'
+import { EncomiendasList } from '@/features/encomiendas/components/encomiendas-list'
+import { TareasList } from '@/features/tareas/components/tareas-list'
 
 /**
  * Rutas centralizadas. Cada módulo nuevo (visitas, estacionamientos)
@@ -91,6 +93,8 @@ export const router = createBrowserRouter([
           { path: 'ausencias', element: <AusenciasList /> },
           { path: 'estacionamientos', element: <EstacionamientosList /> },
           { path: 'novedades', element: <NovedadesList /> },
+          { path: 'encomiendas', element: <EncomiendasList /> },
+          { path: 'tareas', element: <TareasList /> },
         ],
       },
       {
@@ -119,6 +123,8 @@ export const router = createBrowserRouter([
           { path: 'visitas', element: <VisitasList /> },
           { path: 'estacionamientos', element: <EstacionamientosList /> },
           { path: 'novedades', element: <NovedadesList /> },
+          { path: 'encomiendas', element: <EncomiendasList /> },
+          { path: 'tareas', element: <TareasList /> },
           { path: 'reservas', element: <ReservasList /> },
           { path: 'turnos', element: <TurnosList /> },
           { path: 'asistencias', element: <AsistenciasList /> },
@@ -136,6 +142,7 @@ export const router = createBrowserRouter([
           { index: true, element: <ResidenteHome /> },
           { path: 'visitas', element: <VisitasList /> },
           { path: 'reservas', element: <ReservasList /> },
+          { path: 'encomiendas', element: <EncomiendasList /> },
         ],
       },
       {
@@ -146,7 +153,8 @@ export const router = createBrowserRouter([
           </RoleRoute>
         ),
         children: [
-          { index: true, element: <Navigate to="asistencias" replace /> },
+          { index: true, element: <Navigate to="tareas" replace /> },
+          { path: 'tareas', element: <TareasList /> },
           { path: 'asistencias', element: <AsistenciasList /> },
           { path: 'ausencias', element: <AusenciasList /> },
         ],

@@ -12,6 +12,7 @@ const DEMO_ACCOUNTS = [
   { label: 'Administrador', email: 'admin@edificios.test', password: 'admin1234' },
   { label: 'Conserje', email: 'conserje@edificios.test', password: 'conserje1234' },
   { label: 'Residente', email: 'residente@edificios.test', password: 'residente1234' },
+  { label: 'Auxiliar de Aseo (Tareas)', email: 'aseo@edificios.test', password: 'aseo1234' },
 ]
 
 export function LoginPage() {

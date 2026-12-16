@@ -5,6 +5,7 @@ import {
   Building2,
   CalendarCheck2,
   Car,
+  ClipboardCheck,
   ClipboardList,
   Clock,
   DollarSign,
@@ -12,6 +13,7 @@ import {
   LogOut,
   Menu,
   Package,
+  PackageCheck,
   SlidersHorizontal,
   Truck,
   UserCheck,
@@ -51,6 +53,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: 'Operación Diaria',
     items: [
       { to: '/admin/novedades', label: 'Novedades', icon: FileWarning },
+      { to: '/admin/encomiendas', label: 'Encomiendas', icon: PackageCheck },
       { to: '/admin/visitas', label: 'Visitas', icon: UserCheck },
       { to: '/admin/reservas', label: 'Reservas', icon: CalendarCheck2 },
       { to: '/admin/estacionamientos', label: 'Estacionamientos', icon: Car },
@@ -68,6 +71,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     title: 'Equipo y Turnos',
     items: [
+      { to: '/admin/tareas', label: 'Tareas asignadas', icon: ClipboardCheck },
       { to: '/admin/turnos', label: 'Turnos', icon: Clock, supervisionOnly: true },
       { to: '/admin/personal', label: 'Personal', icon: UserCog },
       { to: '/admin/asistencias', label: 'Asistencias', icon: ClipboardList },

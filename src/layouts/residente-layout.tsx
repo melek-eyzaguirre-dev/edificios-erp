@@ -9,8 +9,9 @@ import { apiClient } from '@/lib/api-client'
 
 const navItems = [
   { to: '/residente', label: 'Mi Resumen', end: true },
-  { to: '/residente/visitas', label: 'Mis Visitas' },
+  { to: '/residente/encomiendas', label: 'Mis Encomiendas' },
   { to: '/residente/reservas', label: 'Mis Reservas' },
+  { to: '/residente/visitas', label: 'Mis Visitas' },
 ]
 
 export function ResidenteLayout() {
