@@ -12,6 +12,7 @@ import {
   LogOut,
   Menu,
   Package,
+  SlidersHorizontal,
   Truck,
   UserCheck,
   UserCog,
@@ -20,6 +21,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { AccessibilityButton } from '@/components/accessibility/accessibility-panel'
+import { CondominioBrandingModal } from '@/features/condominio/components/condominio-branding-modal'
 import { useAuthStore } from '@/store/auth-store'
 import { useCondominioStore } from '@/store/condominio-store'
 import { cn } from '@/lib/utils'
@@ -83,20 +86,20 @@ const ROLE_LABELS: Record<string, string> = {
 }
 
 export function AdminLayout() {
-  const { data: condominios } = useActiveCondominio()
+  const { data: condominios, condominioActual } = useActiveCondominio()
   const condominioActivoId = useCondominioStore((s) => s.condominioActivoId)
   const setCondominioActivo = useCondominioStore((s) => s.setCondominioActivo)
   const usuario = useAuthStore((s) => s.usuario)
   const logout = useAuthStore((s) => s.logout)
   const navigate = useNavigate()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [brandingOpen, setBrandingOpen] = useState(false)
 
   const esSupervision =
     usuario?.rol === 'super_admin' ||
     usuario?.rol === 'admin_administradora' ||
     usuario?.rol === 'admin_condominio'
 
-  const condominioActual = condominios?.find((c) => c.id === condominioActivoId) ?? condominios?.[0]
   const initials = (usuario?.name ?? 'AD')
     .split(' ')
     .map((part) => part[0])
@@ -118,12 +121,22 @@ export function AdminLayout() {
     <div className="flex h-full flex-col bg-ink-950 text-ink-200">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-500 ring-1 ring-amber-500/30">
-            <Building2 className="h-5 w-5" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-amber-500/20 text-amber-500 ring-1 ring-amber-500/30">
+            {condominioActual?.logo_full_url ? (
+              <img
+                src={condominioActual.logo_full_url}
+                alt={condominioActual.nombre}
+                className="h-full w-full bg-white object-contain p-0.5"
+              />
+            ) : (
+              <Building2 className="h-5 w-5" />
+            )}
           </div>
-          <div>
-            <p className="text-sm font-semibold tracking-tight text-white">Smart Communities</p>
-            <p className="text-[11px] text-ink-400">ERP de Edificios</p>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold tracking-tight text-white">Smart Communities</p>
+            <p className="truncate text-[11px] text-ink-400">
+              {condominioActual?.nombre ?? 'ERP de Edificios'}
+            </p>
           </div>
         </div>
         <button
@@ -244,7 +257,21 @@ export function AdminLayout() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {esSupervision && condominioActual && (
+              <button
+                type="button"
+                onClick={() => setBrandingOpen(true)}
+                title="Logo y mensajes del edificio"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-xs font-medium text-ink-700 transition-colors hover:border-amber-500/50 hover:bg-amber-500/10"
+              >
+                <SlidersHorizontal className="h-4 w-4 text-amber-600" />
+                <span className="hidden lg:inline">Edificio</span>
+              </button>
+            )}
+
+            <AccessibilityButton />
+
             <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold leading-tight text-ink-900">{usuario?.name}</p>
               <p className="text-xs text-ink-500">
@@ -270,6 +297,12 @@ export function AdminLayout() {
           <Outlet />
         </main>
       </div>
+
+      <CondominioBrandingModal
+        open={brandingOpen}
+        condominio={condominioActual}
+        onClose={() => setBrandingOpen(false)}
+      />
     </div>
   )
 }

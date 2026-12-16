@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronRight,
   Clock,
   FileWarning,
   Paperclip,
@@ -16,6 +17,7 @@ import {
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
+import { SpeakButton } from '@/components/accessibility/accessibility-panel'
 import { apiClient } from '@/lib/api-client'
 import { useCondominioStore } from '@/store/condominio-store'
 import { useCategorias } from '@/features/categorias/hooks/use-categorias'
@@ -79,9 +81,15 @@ export function NovedadesList() {
   const [descripcion, setDescripcion] = useState('')
   const [prioridad, setPrioridad] = useState<Prioridad>('media')
   const [categoriaId, setCategoriaId] = useState<string>('')
+  const [subcategoriaId, setSubcategoriaId] = useState<string>('')
   const [turnoId, setTurnoId] = useState<string>('')
   const [fechaHora, setFechaHora] = useState<string>('')
   const [evidencia, setEvidencia] = useState<File | undefined>(undefined)
+
+  const subcategoriasDisponibles = useMemo(() => {
+    if (!categoriaId || !categorias) return []
+    return categorias.find((c) => String(c.id) === categoriaId)?.subcategorias ?? []
+  }, [categoriaId, categorias])
 
   const openCreateModal = () => {
     setEditing(null)
@@ -89,6 +97,7 @@ export function NovedadesList() {
     setDescripcion('')
     setPrioridad('media')
     setCategoriaId('')
+    setSubcategoriaId('')
     setTurnoId('')
     setFechaHora('')
     setEvidencia(undefined)
@@ -101,6 +110,7 @@ export function NovedadesList() {
     setDescripcion(novedad.descripcion)
     setPrioridad(novedad.prioridad)
     setCategoriaId(novedad.categoriaId ? String(novedad.categoriaId) : '')
+    setSubcategoriaId(novedad.subcategoriaId ? String(novedad.subcategoriaId) : '')
     setTurnoId('')
     setFechaHora('')
     setEvidencia(undefined)
@@ -118,6 +128,7 @@ export function NovedadesList() {
         descripcion: descripcion.trim(),
         prioridad,
         categoriaId: categoriaId ? Number(categoriaId) : null,
+        subcategoriaId: subcategoriaId ? Number(subcategoriaId) : null,
       })
     } else {
       await crear.mutateAsync({
@@ -126,6 +137,7 @@ export function NovedadesList() {
         descripcion: descripcion.trim(),
         prioridad,
         categoriaId: categoriaId ? Number(categoriaId) : null,
+        subcategoriaId: subcategoriaId ? Number(subcategoriaId) : null,
         turnoId: turnoId ? Number(turnoId) : undefined,
         fechaHora: fechaHora || undefined,
         evidencia,
@@ -151,7 +163,12 @@ export function NovedadesList() {
         if (filtroCategoria === 'sin_categoria' && n.categoriaId) return false
         if (filtroCategoria !== 'sin_categoria' && String(n.categoriaId) !== filtroCategoria) return false
       }
-      if (q && !n.titulo.toLowerCase().includes(q) && !n.descripcion.toLowerCase().includes(q)) {
+      if (
+        q &&
+        !n.titulo.toLowerCase().includes(q) &&
+        !n.descripcion.toLowerCase().includes(q) &&
+        !(n.subcategoria?.nombre.toLowerCase().includes(q) ?? false)
+      ) {
         return false
       }
       return true
@@ -178,14 +195,14 @@ export function NovedadesList() {
           <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">Conserjería y Operaciones</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-900">Libro de novedades</h1>
           <p className="mt-0.5 text-sm text-ink-500">
-            Registra incidencias, clasifícalas por categoría y haz seguimiento hasta su resolución.
+            Registra incidencias, clasifícalas por categoría y subcategoría, y haz seguimiento hasta su cierre.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" onClick={() => setCatModalOpen(true)}>
             <Tag className="h-4 w-4 text-amber-600" />
-            <span>Categorías</span>
+            <span>Categorías y subcategorías</span>
           </Button>
           <Button onClick={openCreateModal}>
             <Plus className="h-4 w-4" />
@@ -233,7 +250,7 @@ export function NovedadesList() {
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
             <input
               type="search"
-              placeholder="Buscar por título o descripción..."
+              placeholder="Buscar por título, detalle o subcategoría..."
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               className="w-full rounded-lg border border-ink-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-ink-600 focus:ring-2 focus:ring-ink-100"
@@ -314,6 +331,8 @@ export function NovedadesList() {
       <div className="space-y-3">
         {novedadesFiltradas.map((novedad) => {
           const prio = priorityStyle[novedad.prioridad] ?? priorityStyle.media
+          const speechSummary = `${novedad.titulo}. ${novedad.categoria ? `Categoría ${novedad.categoria.nombre}.` : ''} ${novedad.subcategoria ? `Subcategoría ${novedad.subcategoria.nombre}.` : ''} Prioridad ${prio.label}. ${novedad.descripcion}`
+
           return (
             <Card key={novedad.id} className="p-5">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
@@ -330,7 +349,13 @@ export function NovedadesList() {
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${getCategoriaBadgeClass(novedad.categoria.color)}`}
                       >
                         <Tag className="h-3 w-3" />
-                        {novedad.categoria.nombre}
+                        <span>{novedad.categoria.nombre}</span>
+                        {novedad.subcategoria && (
+                          <>
+                            <ChevronRight className="h-3 w-3 opacity-70" />
+                            <span>{novedad.subcategoria.nombre}</span>
+                          </>
+                        )}
                       </span>
                     )}
                   </div>
@@ -360,8 +385,10 @@ export function NovedadesList() {
                   </div>
                 </div>
 
-                {/* Acciones CRUD */}
-                <div className="flex shrink-0 items-center gap-2 self-end sm:self-start">
+                {/* Acciones CRUD + Lectura por voz */}
+                <div className="flex shrink-0 flex-wrap items-center gap-2 self-end sm:self-start">
+                  <SpeakButton text={speechSummary} label="Escuchar" />
+
                   <select
                     aria-label="Cambiar estado"
                     value={novedad.estado}
@@ -382,6 +409,7 @@ export function NovedadesList() {
                     type="button"
                     onClick={() => openEditModal(novedad)}
                     title="Editar novedad"
+                    aria-label="Editar novedad"
                     className="rounded-lg border border-ink-200 p-2 text-ink-500 transition-colors hover:border-ink-300 hover:bg-ink-50 hover:text-ink-900"
                   >
                     <Pencil className="h-4 w-4" />
@@ -392,6 +420,7 @@ export function NovedadesList() {
                     onClick={() => handleDelete(novedad)}
                     disabled={eliminar.isPending}
                     title="Eliminar novedad"
+                    aria-label="Eliminar novedad"
                     className="rounded-lg border border-ink-200 p-2 text-ink-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -410,7 +439,7 @@ export function NovedadesList() {
         title={editing ? 'Editar novedad' : 'Registrar nueva novedad'}
         subtitle={
           editing
-            ? 'Actualiza el detalle, la categoría o la prioridad de esta incidencia.'
+            ? 'Actualiza el detalle, la categoría, subcategoría o prioridad.'
             : 'Completa los datos para dejar trazabilidad en la bitácora del condominio.'
         }
       >
@@ -421,7 +450,7 @@ export function NovedadesList() {
             </label>
             <input
               required
-              placeholder="Ej. Falla iluminación pasillo piso 4"
+              placeholder="Ej. Entrega de llaves torre A o Encomienda depto 202"
               value={titulo}
               onChange={(e) => setTitulo(e.target.value)}
               className="w-full rounded-lg border border-ink-200 px-3 py-2 text-sm outline-none focus:border-ink-600 focus:ring-2 focus:ring-ink-100"
@@ -458,7 +487,10 @@ export function NovedadesList() {
               </div>
               <select
                 value={categoriaId}
-                onChange={(e) => setCategoriaId(e.target.value)}
+                onChange={(e) => {
+                  setCategoriaId(e.target.value)
+                  setSubcategoriaId('')
+                }}
                 className="w-full rounded-lg border border-ink-200 px-3 py-2 text-sm outline-none focus:border-ink-600"
               >
                 <option value="">Sin categoría</option>
@@ -472,19 +504,44 @@ export function NovedadesList() {
 
             <div>
               <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-600">
-                Prioridad
+                Subcategoría
               </label>
               <select
-                value={prioridad}
-                onChange={(e) => setPrioridad(e.target.value as Prioridad)}
-                className="w-full rounded-lg border border-ink-200 px-3 py-2 text-sm outline-none focus:border-ink-600"
+                value={subcategoriaId}
+                disabled={!categoriaId || subcategoriasDisponibles.length === 0}
+                onChange={(e) => setSubcategoriaId(e.target.value)}
+                className="w-full rounded-lg border border-ink-200 px-3 py-2 text-sm outline-none focus:border-ink-600 disabled:bg-ink-50 disabled:text-ink-400"
               >
-                <option value="baja">Prioridad baja</option>
-                <option value="media">Prioridad media</option>
-                <option value="alta">Prioridad alta</option>
-                <option value="critica">Prioridad crítica</option>
+                <option value="">
+                  {!categoriaId
+                    ? 'Selecciona primero una categoría'
+                    : subcategoriasDisponibles.length === 0
+                      ? 'Sin subcategorías'
+                      : 'Seleccionar subcategoría...'}
+                </option>
+                {subcategoriasDisponibles.map((sub) => (
+                  <option key={sub.id} value={String(sub.id)}>
+                    {sub.nombre}
+                  </option>
+                ))}
               </select>
             </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-600">
+              Prioridad
+            </label>
+            <select
+              value={prioridad}
+              onChange={(e) => setPrioridad(e.target.value as Prioridad)}
+              className="w-full rounded-lg border border-ink-200 px-3 py-2 text-sm outline-none focus:border-ink-600"
+            >
+              <option value="baja">Prioridad baja</option>
+              <option value="media">Prioridad media</option>
+              <option value="alta">Prioridad alta</option>
+              <option value="critica">Prioridad crítica</option>
+            </select>
           </div>
 
           {!editing && (
@@ -545,7 +602,7 @@ export function NovedadesList() {
         </form>
       </Modal>
 
-      {/* Modal Gestor de Categorías */}
+      {/* Modal Gestor de Categorías y Subcategorías */}
       <CategoriaManagerModal
         open={catModalOpen}
         modulo="novedades"

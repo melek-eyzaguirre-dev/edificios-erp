@@ -4,12 +4,14 @@ import type { Categoria, ColorCategoria, ModuloCategoria } from '../types'
 export interface CrearCategoriaInput {
   condominio_id: number
   modulo: ModuloCategoria
+  parent_id?: number | null
   nombre: string
-  color: ColorCategoria
+  color?: ColorCategoria
 }
 
 export interface ActualizarCategoriaInput {
   id: number
+  parent_id?: number | null
   nombre?: string
   color?: ColorCategoria
   activo?: boolean
@@ -18,7 +20,7 @@ export interface ActualizarCategoriaInput {
 export const categoriasApi = {
   listar: async (condominioId: number, modulo?: ModuloCategoria): Promise<Categoria[]> => {
     const { data } = await apiClient.get<Categoria[]>('/categorias', {
-      params: { condominio_id: condominioId, ...(modulo ? { modulo } : {}) },
+      params: { condominio_id: condominioId, ...(modulo ? { modulo } : {}), solo_raices: 1 },
     })
     return data
   },

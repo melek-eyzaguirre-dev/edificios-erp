@@ -10,7 +10,9 @@ export interface Novedad {
   prioridad: Prioridad
   estado: EstadoNovedad
   categoriaId?: number | null
+  subcategoriaId?: number | null
   categoria?: { id: number; nombre: string; color: ColorCategoria } | null
+  subcategoria?: { id: number; nombre: string; color: ColorCategoria; parent_id?: number | null } | null
   registradoPor?: { id: number; name: string }
   createdAt: string
   evidenciaPath?: string | null
@@ -23,6 +25,7 @@ export interface NuevaNovedadInput {
   descripcion: string
   prioridad: Prioridad
   categoriaId?: number | null
+  subcategoriaId?: number | null
   evidencia?: File
   turnoId?: number
   fechaHora?: string
@@ -35,4 +38,5 @@ export interface EditarNovedadInput {
   prioridad?: Prioridad
   estado?: EstadoNovedad
   categoriaId?: number | null
+  subcategoriaId?: number | null
 }

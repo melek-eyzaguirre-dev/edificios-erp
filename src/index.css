@@ -5,3 +5,70 @@
 html, body, #root {
   height: 100%;
 }
+
+/* Foco visible accesible para navegación por teclado (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 3px solid #c8842a;
+  outline-offset: 2px;
+}
+
+/* Modo lectura fácil (espaciado ampliado para baja visión y dislexia) */
+html.a11y-readable body {
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+  line-height: 1.75;
+}
+
+/* Reducir animaciones y transiciones */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Modo Alto Contraste WCAG AAA para baja visión */
+html.a11y-high-contrast body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast main,
+html.a11y-high-contrast header,
+html.a11y-high-contrast aside,
+html.a11y-high-contrast [class*="bg-white"],
+html.a11y-high-contrast [class*="bg-ink-50"],
+html.a11y-high-contrast [class*="bg-ink-100"] {
+  background-color: #0b0f14 !important;
+  color: #ffffff !important;
+  border-color: #ffd43b !important;
+}
+
+html.a11y-high-contrast [class*="text-ink-400"],
+html.a11y-high-contrast [class*="text-ink-500"],
+html.a11y-high-contrast [class*="text-ink-600"],
+html.a11y-high-contrast [class*="text-ink-700"],
+html.a11y-high-contrast [class*="text-ink-800"],
+html.a11y-high-contrast [class*="text-ink-900"] {
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast a,
+html.a11y-high-contrast [class*="text-amber-600"],
+html.a11y-high-contrast [class*="text-amber-500"] {
+  color: #ffd43b !important;
+}
+
+html.a11y-high-contrast input,
+html.a11y-high-contrast select,
+html.a11y-high-contrast textarea {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffd43b !important;
+}
+
+html.a11y-high-contrast button {
+  border: 1px solid #ffd43b !important;
+}

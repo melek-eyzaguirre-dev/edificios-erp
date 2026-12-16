@@ -3,6 +3,7 @@ import { isAxiosError } from 'axios'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Building2, ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
+import { AccessibilityButton } from '@/components/accessibility/accessibility-panel'
 import { Button } from '@/components/ui/button'
 import { authApi, type LoginInput } from '@/api/auth-api'
 import { useAuthStore } from '@/store/auth-store'
@@ -73,7 +74,10 @@ export function LoginPage() {
         </section>
 
         <section className="p-7 sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-600">Bienvenido</p>
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-600">Bienvenido</p>
+            <AccessibilityButton />
+          </div>
           <h2 className="mt-3 text-3xl font-semibold text-ink-900">Iniciar sesión</h2>
           <p className="mt-2 text-sm text-ink-500">Ingresa con tu cuenta de operación.</p>
 

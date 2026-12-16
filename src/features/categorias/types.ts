@@ -12,9 +12,11 @@ export interface Categoria {
   id: number
   condominio_id: number
   modulo: ModuloCategoria
+  parent_id: number | null
   nombre: string
   color: ColorCategoria
   activo: boolean
+  subcategorias?: Categoria[]
 }
 
 export const COLOR_OPTIONS: Array<{ value: ColorCategoria; label: string; dot: string; badge: string }> = [
