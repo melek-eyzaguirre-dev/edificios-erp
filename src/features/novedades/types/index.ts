@@ -1,3 +1,5 @@
+import type { ColorCategoria } from '@/features/categorias/types'
+
 export type Prioridad = 'baja' | 'media' | 'alta' | 'critica'
 export type EstadoNovedad = 'abierta' | 'en_proceso' | 'resuelta'
 
@@ -7,6 +9,8 @@ export interface Novedad {
   descripcion: string
   prioridad: Prioridad
   estado: EstadoNovedad
+  categoriaId?: number | null
+  categoria?: { id: number; nombre: string; color: ColorCategoria } | null
   registradoPor?: { id: number; name: string }
   createdAt: string
   evidenciaPath?: string | null
@@ -18,7 +22,17 @@ export interface NuevaNovedadInput {
   titulo: string
   descripcion: string
   prioridad: Prioridad
+  categoriaId?: number | null
   evidencia?: File
   turnoId?: number
   fechaHora?: string
+}
+
+export interface EditarNovedadInput {
+  id: number
+  titulo?: string
+  descripcion?: string
+  prioridad?: Prioridad
+  estado?: EstadoNovedad
+  categoriaId?: number | null
 }

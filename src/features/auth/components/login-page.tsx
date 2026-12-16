@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { isAxiosError } from 'axios'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Building2, ShieldCheck } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { authApi, type LoginInput } from '@/api/auth-api'
 import { useAuthStore } from '@/store/auth-store'
@@ -27,7 +29,15 @@ export function LoginPage() {
     try {
       const { token, user } = await authApi.login(form)
       setSesion(token, user)
-      const destination = user.rol === 'conserje' ? '/conserje' : user.rol === 'residente' ? '/residente' : location.state?.from || '/admin'
+      toast.success(`¡Bienvenido, ${user.name}!`)
+      const destination =
+        user.rol === 'conserje'
+          ? '/conserje'
+          : user.rol === 'residente'
+            ? '/residente'
+            : user.rol === 'personal_aseo'
+              ? '/personal'
+              : location.state?.from || '/admin'
       navigate(destination, { replace: true })
     } catch (requestError) {
       const message = isAxiosError<{ message?: string }>(requestError)
@@ -47,13 +57,19 @@ export function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-ink-950 px-4 py-10">
       <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-[1.05fr_0.95fr]">
-        <section className="hidden bg-ink-800 p-10 text-white md:flex md:flex-col md:justify-between">
+        <section className="hidden bg-ink-900 p-10 text-white md:flex md:flex-col md:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-500">Edificios</p>
-            <h1 className="mt-12 text-4xl font-semibold leading-tight">La operación del edificio, en orden.</h1>
-            <p className="mt-5 max-w-sm text-ink-200">Administra reservas, visitas, proveedores y novedades desde un solo lugar.</p>
+            <div className="inline-flex items-center gap-2.5 rounded-xl bg-amber-500/15 px-3 py-1.5 text-amber-500 ring-1 ring-amber-500/30">
+              <Building2 className="h-4 w-4" />
+              <span className="text-xs font-semibold uppercase tracking-[0.18em]">Smart Communities</span>
+            </div>
+            <h1 className="mt-10 text-4xl font-semibold leading-tight">La operación del edificio, en orden.</h1>
+            <p className="mt-5 max-w-sm text-ink-200">Administra gastos comunes, visitas, novedades, reservas y turnos con trazabilidad real por rol.</p>
           </div>
-          <p className="text-sm text-ink-300">Acceso seguro para tu equipo.</p>
+          <p className="flex items-center gap-2 text-sm text-ink-300">
+            <ShieldCheck className="h-4 w-4 text-amber-500" />
+            <span>Acceso seguro multirol para tu comunidad.</span>
+          </p>
         </section>
 
         <section className="p-7 sm:p-10">
