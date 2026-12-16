@@ -1,12 +1,20 @@
-# Edificios ERP | Frontend
+# Smart Communities (Edificios ERP) | Frontend
 
-Aplicación web para administrar edificios y condominios desde una sola plataforma. El frontend ofrece vistas diferenciadas para administradores, conserjes, residentes y personal de aseo, y se comunica con una API Laravel.
+Aplicación web multirol para administrar edificios y condominios desde una sola plataforma. Ofrece vistas diferenciadas para administradores, conserjes, residentes y personal de aseo, conectada a una API REST en Laravel 13.
 
-> Proyecto personal con propósito educativo y de portafolio. Su arquitectura está pensada para evolucionar hacia una solución comercial, incorporando gradualmente procesos reales de operación, seguridad y finanzas.
+> Proyecto Full-Stack en producción desplegado con **Cloudflare Pages + Cloudflare Tunnel + Oracle Cloud (OCI) + Docker + PostgreSQL 16**.
 
-**Frontend:** React + TypeScript + Vite  
-**Backend:** [edificios-api](https://github.com/melek-eyzaguirre-dev/edificios-api)  
-**Demo:** próximamente
+- **Demo en vivo:** [https://smart-communities.jufeyzar.cl](https://smart-communities.jufeyzar.cl)
+- **Backend API:** [edificios-api](https://github.com/melek-eyzaguirre-dev/edificios-api)
+- **Portafolio completo:** [github.com/melek-eyzaguirre-dev](https://github.com/melek-eyzaguirre-dev)
+- **LinkedIn:** [Julieta Eyzaguirre Arenas](https://www.linkedin.com/in/julieta-eyzaguirre-arenas-171721167/)
+
+### Cuentas de prueba (en 1 clic desde el Login)
+| Rol | Correo | Contraseña |
+| :--- | :--- | :--- |
+| Administrador | `admin@edificios.test` | `admin1234` |
+| Conserje | `conserje@edificios.test` | `conserje1234` |
+| Residente | `residente@edificios.test` | `residente1234` |
 
 ## Qué problema resuelve
 
