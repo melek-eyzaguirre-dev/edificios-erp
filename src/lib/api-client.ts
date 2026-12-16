@@ -7,8 +7,10 @@ import { useAuthStore } from '@/store/auth-store'
  * a la API de Laravel pasan por acá, así el manejo de auth, errores
  * y base URL vive en un solo lugar.
  */
+const rawApiUrl = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '')
+
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: rawApiUrl,
   headers: {
     Accept: 'application/json',
   },
